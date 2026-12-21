@@ -67,3 +67,22 @@ Two static return pages are included:
 **Important:** uploading these files does not configure the Cashfree redirect. In your Cashfree dashboard, open the Payment Page / Payment Form for `rg-01` and configure its post-payment redirect/return behaviour to use the matching success and failure URLs (if the dashboard offers separate success and failure destinations). Save/publish the Payment Page settings, then test both outcomes using Cashfree's supported test mode or test payment method. If Cashfree offers only one return URL for this Payment Page, use its documented status parameter/redirect mechanism or ask Cashfree support how to configure distinct success and failure destinations; do not assume both outcomes can be routed separately by the website alone.
 
 The success page is a customer-facing return page, not payment verification. A redirect or query-string value can be forged and must not be used to mark a donation as paid or increase the public fundraising total. For that, implement server-side Cashfree payment verification and/or verified webhooks, reconcile the payment ID/order status, and update the counter only from the backend.
+
+
+## Search appearance and favicon setup
+- `favicon.svg` is the REGENOR tree favicon; it is linked from every page.
+- `site.webmanifest` supplies browser/app theme metadata.
+- Homepage and Land Legacy have unique titles, descriptions, canonical URLs and social-sharing metadata.
+- `robots.txt` and `sitemap.xml` are included. Payment result pages are marked `noindex` and excluded from the sitemap.
+- The homepage includes basic Schema.org Organization structured data. It describes the initiative as an organisation and does not claim charity registration or tax-exempt status.
+
+### Help search engines discover the website
+1. Deploy the site to the live HTTPS domain `https://regenor.org/`.
+2. Confirm `https://regenor.org/robots.txt` and `https://regenor.org/sitemap.xml` load publicly.
+3. Set up Google Search Console for the domain and verify ownership using the DNS TXT record Google provides. Do not share that verification token publicly.
+4. Submit `https://regenor.org/sitemap.xml` in Search Console.
+5. Use URL Inspection to request indexing of the homepage and `/land-legacy.html`.
+6. Set up Bing Webmaster Tools and submit the same sitemap if desired.
+7. Keep the site useful and updated; earn relevant links from credible partners and publish verifiable project updates.
+
+**Ranking note:** metadata, favicon and sitemap improve discoverability and how the site may appear in results, but they cannot guarantee that REGENOR ranks first or appears immediately. Search ranking depends on indexing, competition, content quality, site performance, trust and relevant links. Avoid keyword stuffing or paying anyone promising guaranteed #1 placement.
