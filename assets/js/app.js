@@ -24,7 +24,17 @@
   const toggle=document.querySelector('.menu-toggle'); const nav=document.querySelector('.nav');
   if(toggle&&nav) toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});
   // Demo values only. Replace with a backend endpoint that returns reconciled, verified donations.
-  const demoRaisedUsd=0; const goalUsd=5000;
+  // const demoRaisedUsd=0; const goalUsd=5000;
+  // Fundraising progress
+  // Preserve the HTML defaults until verified donation data
+  // becomes available from the backend.
+  const amount = document.getElementById('raised-amount');
+  const fill = document.getElementById('progress-fill');
+  const pct = document.getElementById('progress-percent');
+  const status = document.getElementById('campaign-status');
+  
+  // Do not overwrite the displayed fundraising figures
+  // with demo or unverified values.
   const amount=document.getElementById('raised-amount'); const fill=document.getElementById('progress-fill'); const pct=document.getElementById('progress-percent'); const status=document.getElementById('campaign-status');
   if(amount&&fill&&pct){const progress=Math.min(100,Math.max(0,demoRaisedUsd/goalUsd*100));amount.textContent=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(demoRaisedUsd);fill.style.width=progress+'%';pct.textContent=Math.round(progress)+'% funded';if(status&&progress>=100)status.textContent='GOAL REACHED';}
   const form=document.getElementById('land-form'); const message=document.getElementById('form-message');
