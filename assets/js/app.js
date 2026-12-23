@@ -28,10 +28,6 @@
   // Fundraising progress
   // Preserve the HTML defaults until verified donation data
   // becomes available from the backend.
-  const amount = document.getElementById('raised-amount');
-  const fill = document.getElementById('progress-fill');
-  const pct = document.getElementById('progress-percent');
-  const status = document.getElementById('campaign-status');
   
   // Do not overwrite the displayed fundraising figures
   // with demo or unverified values.
